@@ -536,8 +536,8 @@ impl Telegram104_I {
         reader.read_exact(&mut cot_buf)?;
         let cot_byte = cot_buf[0];
 
-        let negative = cot_byte & 0b1000_0000 != 0;
-        let test = cot_byte & 0b0100_0000 != 0;
+        let test = cot_byte & 0b1000_0000 != 0;
+        let negative = cot_byte & 0b0100_0000 != 0;
 
         let cot = COT::try_from(cot_byte & 0b0011_1111)
             .map_err(|_| Error::invalid_data("Invalid COT"))?;
