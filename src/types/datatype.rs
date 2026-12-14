@@ -1638,7 +1638,7 @@ impl From<u8> for DCO {
         DCO {
             se: SelectExecute::from(value >> 7),
             qu: QU::from(value >> 2 & 0b0001_1111),
-            dcs: DPI::from(value & 0b0000_0001),
+            dcs: DPI::from(value & 0b0000_0011),
         }
     }
 }
