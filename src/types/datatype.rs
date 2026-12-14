@@ -2576,7 +2576,7 @@ pub struct C_TS_TA_1 {
 impl From<DataBuffer> for C_TS_TA_1 {
     fn from(buf: DataBuffer) -> Self {
         Self {
-            tsc: u16::from_be_bytes([buf[0], buf[1]]),
+            tsc: u16::from_le_bytes([buf[0], buf[1]]),
             time: CP56Time2a::from([buf[2], buf[3], buf[4], buf[5], buf[6], buf[7], buf[8]]),
         }
     }
@@ -2585,7 +2585,7 @@ impl From<DataBuffer> for C_TS_TA_1 {
 impl From<C_TS_TA_1> for DataBuffer {
     fn from(data: C_TS_TA_1) -> DataBuffer {
         let mut buf = DataBuffer::default();
-        buf[0..2].copy_from_slice(&data.tsc.to_be_bytes());
+        buf[0..2].copy_from_slice(&data.tsc.to_le_bytes());
         buf[2..9].copy_from_slice(&<[u8; 7]>::from(data.time));
         buf
     }
